@@ -7,7 +7,7 @@ webcam=cv2.VideoCapture(0)
 while True:
     ret,frame=webcam.read()
     hsv_image=cv2.cvtColor(frame,cv2.COLOR_BGR2HSV)
-    lower_limit,upper_limit=get_limits(color=yellow_to_detect)
+    lower_limit,upper_limit=get_limits(yellow_to_detect)
     mask=cv2.inRange(hsv_image,lower_limit,upper_limit)
     mask_pil=Image.fromarray(mask)
     bbox=mask_pil.getbbox()
